@@ -2,11 +2,19 @@
 
 Downstream is a Windows desktop frontend for yt-dlp built with the Tauri 3 alpha and WebView2. It supports multiple sources, playlists, a configurable parallel queue, and live transfer and processing statistics.
 
+## Quick install on Windows x64
+
+1. Download `Downstream_0.2.1_x64-setup.exe` from the [v0.2.1 GitHub release](https://github.com/aryan-nmaurya/Downstream/releases/tag/v0.2.1).
+2. Run the installer and follow the setup prompts.
+3. Open **Downstream** from the Start menu. Paste a video link and select **Download now**.
+
+The unsigned installer includes yt-dlp, FFmpeg, ffprobe, and Node.js. Windows may show a SmartScreen prompt. Setup can download WebView2 if it is missing.
+
 ## Credits
 
 yt-dlp powers Downstream’s downloads. A huge thank-you to the maintainers and contributors who build and maintain the engine. [yt-dlp project](https://github.com/yt-dlp/yt-dlp)
 
-## Run on Windows
+## Build from source
 
 Install Node.js, Rust 1.95 or newer, the MSVC C++ build tools and Windows SDK, and WebView2. Then run these commands from the project directory to prepare the runtime and launch the app.
 
