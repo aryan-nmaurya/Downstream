@@ -1,0 +1,17 @@
+Downstream runs these programs as separate processes.
+
+Powered by yt-dlp. A huge thank-you to the yt-dlp maintainers and contributors for building and maintaining Downstream's download engine.
+
+yt-dlp 2026.10.26, Windows standalone executable
+License and bundled-component notices: https://github.com/yt-dlp/yt-dlp/blob/2026.10.26/README.md#licensing
+Release and source: https://github.com/yt-dlp/yt-dlp/releases/tag/2026.10.26
+
+FFmpeg and ffprobe 9.0.2, Gyan Windows Essentials build
+Build and library information: https://www.gyan.dev/ffmpeg/builds/
+Release: https://github.com/GyanD/codexffmpeg/releases/tag/9.0.2
+FFmpeg source: https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz
+Licenses and exact enabled-library configuration are included in this folder.
+
+Node.js 24.19.0
+Release and source: https://nodejs.org/dist/v24.19.0/
+The complete Node.js license and notices are included in this folder.

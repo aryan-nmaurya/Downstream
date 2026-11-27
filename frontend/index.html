@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Downstream</title>
+  <link rel="icon" href="./brand.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#new" aria-label="Downstream home">
+      <img class="logo" src="./brand.png" alt="" width="36" height="36"><span>Downstream</span>
+    </a>
+    <nav aria-label="Workspace">
+      <button type="button" class="nav-item selected" data-view="new"><span class="icon icon-plus" aria-hidden="true"></span>New download</button>
+      <button type="button" class="nav-item" data-view="queue"><span class="icon icon-queue" aria-hidden="true"></span>Transfers <span class="nav-count" id="nav-count" hidden></span></button>
+      <button type="button" class="nav-item" data-view="history"><span class="icon icon-clock" aria-hidden="true"></span>History</button>
+      <button type="button" class="nav-item" data-view="settings"><span class="icon icon-gear" aria-hidden="true">⚙</span>Settings</button>
+    </nav>
+    <button type="button" class="engine-badge" id="engine-status" data-view="settings" aria-label="yt-dlp engine settings">
+      <span class="status-dot"></span><span><strong>Powered by yt-dlp</strong><small id="engine-version">Checking engine…</small></span>
+    </button>
+  </aside>
+  <main class="workspace">
+    <header class="topbar">
+      <span id="breadcrumb">Workspace <span class="slash">/</span> New download</span>
+      <button type="button" class="button outline small" id="open-folder"><span class="icon icon-folder" aria-hidden="true"></span> Output folder</button>
+    </header>
+    <div class="content">
+      <section id="view-new" class="view">
+        <div class="page-title">
+          <h1>New download</h1>
+          <p>Set up a video, audio, or playlist download.</p>
+        </div>
+        <form id="download-form" class="composer">
+          <div class="composer-main">
+            <section class="panel source-panel">
+              <div class="panel-heading"><h2>Source</h2><button class="button quiet small" type="button" id="paste-links">Paste links</button></div>
+              <label for="sources" class="sr-only">Source URLs or search queries</label>
+              <textarea id="sources" rows="2" placeholder="Paste a video or playlist URL…" spellcheck="false"></textarea>
+              <div class="inline-hint"><span>One URL or search query per line</span><span id="source-count">0 links</span></div>
+            </section>
+            <section class="panel format-panel">
+              <div class="panel-heading"><h2>Download settings</h2></div>
+              <div class="segmented" role="group" aria-label="Download type">
+                <button type="button" data-mode="video" aria-pressed="true"><span class="icon icon-video" aria-hidden="true"></span>Video</button>
+                <button type="button" data-mode="audio" aria-pressed="false"><span class="icon icon-audio" aria-hidden="true">♫</span>Audio</button>
+                <button type="button" data-mode="custom" aria-pressed="false"><span class="icon icon-code" aria-hidden="true">‹›</span>Custom</button>
+              </div>
+              <div class="fields columns">
+                <label id="quality-field">Quality<select id="quality">
+                  <option value="">Best available</option><option value="2160">Up to 4K</option><option value="1440">Up to 1440p</option>
+                  <option value="1080">Up to 1080p</option><option value="720">Up to 720p</option><option value="480">Up to 480p</option><option value="360">Up to 360p</option>
+                </select></label>
+                <label id="container-field">Container<select id="container">
+                  <option value="">Automatic</option><option value="mp4">MP4</option><option value="mkv">MKV</option><option value="webm">WebM</option>
+                </select></label>
+                <label id="audio-quality-field" hidden>Audio quality<select id="audio-quality">
+                  <option value="">yt-dlp default</option><option value="0">Highest</option><option value="5">Medium</option><option value="9">Lowest</option>
+                </select></label>
+                <label id="audio-format-field" hidden>Audio format<select id="audio-format">
+                  <option value="">Best available</option><option value="mp3">MP3</option><option value="m4a">M4A</option><option value="opus">Opus</option>
+                  <option value="aac">AAC</option><option value="flac">FLAC</option><option value="wav">WAV</option><option value="vorbis">Vorbis</option><option value="alac">ALAC</option>
+                </select></label>
+                <label id="format-field" class="full" hidden>Format selector<input id="format" type="text" placeholder="bv*+ba/b or a format ID" spellcheck="false"></label>
+                <label>Playlist<select id="playlist"><option value="">Automatic</option><option value="--no-playlist">Single video</option><option value="--yes-playlist">Entire playlist</option></select></label>
+                <label>Subtitles<select id="subtitles"><option value="">Off</option><option value="written">Upload subtitles</option><option value="automatic">Automatic captions</option><option value="both">Uploaded and automatic</option><option value="embed">Embed subtitles</option></select></label>
+                <label id="languages-field" class="full" hidden>Subtitle languages<input id="languages" placeholder="en.*, ja, -live_chat" spellcheck="false"></label>
+                <label>Speed limit per job<select id="rate-limit"><option value="">Unlimited</option><option value="500K">500 KiB/s</option><option value="1M">1 MiB/s</option><option value="2M">2 MiB/s</option><option value="5M">5 MiB/s</option><option value="10M">10 MiB/s</option><option value="25M">25 MiB/s</option></select></label>
+              </div>
+              <div class="output">
+                <label for="destination">Save to</label>
+                <div class="input-action"><span class="icon icon-folder" aria-hidden="true"></span><input id="destination" type="text" placeholder="Downloads" spellcheck="false"><button type="button" class="button quiet small" id="browse-folder">Browse</button></div>
+              </div>
+            </section>
+            <section class="panel advanced-panel">
+              <button type="button" class="disclosure" id="open-options"><span class="icon icon-sliders" aria-hidden="true"></span><span><strong>All yt-dlp options</strong><small id="option-summary">Search flags and add custom arguments</small></span><span class="chevron" aria-hidden="true">›</span></button>
+            </section>
+            <section class="panel advanced-panel" id="selected-options" hidden></section>
+            <div class="controls">
+              <button type="button" class="button outline" id="inspect-formats">List formats</button>
+              <button type="button" class="button outline" id="add-to-queue">Add to queue</button>
+              <button type="submit" class="button primary" id="download-now"><span class="icon icon-download" aria-hidden="true"></span>Download now</button>
+            </div>
+            <p class="form-message" id="form-message" role="status" hidden></p>
+          </div>
+          <aside class="composer-aside">
+            <section class="panel summary-panel">
+              <div class="panel-heading"><h2>Run summary</h2></div>
+              <dl class="summary-data">
+                <div><dt>Media</dt><dd id="summary-mode">Video</dd></div>
+                <div><dt>Quality</dt><dd id="summary-quality">Best available</dd></div>
+                <div><dt>Container</dt><dd id="summary-container">Automatic</dd></div>
+                <div><dt>Playlist</dt><dd id="summary-playlist">Automatic</dd></div>
+              </dl>
+              <button type="button" class="button outline full-button" id="show-command"><span class="icon icon-code" aria-hidden="true">‹›</span> View arguments</button>
+            </section>
+            <section class="panel queue-preview">
+              <div class="panel-heading"><h2>Transfers</h2><span id="queue-count" class="count">0</span></div>
+              <div class="queue-empty" id="queue-empty"><span class="empty-icon icon icon-queue" aria-hidden="true"></span><strong>Queue is empty</strong><small>Downloads in progress appear here.</small></div>
+              <ul class="job-list" id="mini-jobs" hidden></ul>
+              <button type="button" class="button quiet small" id="view-queue" data-view="queue">View transfers →</button>
+            </section>
+          </aside>
+        </form>
+      </section>
+      <section id="view-queue" class="view" hidden>
+        <div class="page-title transfer-title"><div><h1>Transfers</h1><p>Monitor downloads, processing, and queued jobs.</p></div><button type="button" class="button primary" data-view="new"><span class="icon icon-plus" aria-hidden="true"></span>New download</button></div>
+        <div class="metric-grid" aria-label="Transfer statistics">
+          <article class="panel metric-card"><div class="metric-label"><span class="metric-icon" aria-hidden="true">↓</span> Download speed</div><strong id="metric-download">0 B/s</strong><canvas id="chart-download" aria-hidden="true"></canvas></article>
+          <article class="panel metric-card"><div class="metric-label"><span class="metric-icon upload" aria-hidden="true">↑</span> Upload speed</div><strong id="metric-upload">—</strong><span class="metric-caption">System-wide outbound</span><canvas id="chart-upload" aria-hidden="true"></canvas></article>
+          <article class="panel metric-card"><div class="metric-label"><span class="metric-icon process" aria-hidden="true">↠</span> Merge / processing</div><strong id="metric-processing">—</strong><span class="metric-caption" id="processing-caption">FFmpeg speed</span></article>
+          <article class="panel metric-card"><div class="metric-label"><span class="metric-icon jobs" aria-hidden="true">≡</span> Active jobs</div><strong id="metric-active">0 / 1</strong><span class="metric-caption" id="metric-waiting">0 queued</span></article>
+        </div>
+        <div class="panel collection-panel">
+          <div class="panel-heading"><h2>Transfer queue</h2><div class="toolbar"><button class="button outline small" type="button" id="hold-queue" hidden>Hold queue</button><button class="button outline small" type="button" id="start-queue">Start queue</button></div></div>
+          <div id="queue-placeholder" class="empty-transfer"><span class="metric-icon" aria-hidden="true">↓</span><strong>No active transfers</strong><p>Downloads you start or queue appear here.</p></div>
+          <ul id="queue-jobs" class="job-list"></ul>
+        </div>
+        <section id="log-section" class="panel log-panel" hidden>
+          <div class="panel-heading"><h2 id="log-title">Job output</h2><div class="toolbar"><button type="button" class="button outline small" id="job-folder" hidden>Open folder</button><button type="button" class="button outline small" id="copy-log">Copy output</button></div></div>
+          <progress id="log-progress" max="100" hidden aria-label="Download progress"></progress>
+          <dl id="job-details" class="job-details">
+            <div><dt>Stage</dt><dd id="detail-stage">—</dd></div><div><dt>Transferred</dt><dd id="detail-bytes">—</dd></div>
+            <div><dt>Download</dt><dd id="detail-speed">—</dd></div><div><dt>Time remaining</dt><dd id="detail-eta">—</dd></div>
+            <div><dt>Processing</dt><dd id="detail-processing">—</dd></div><div><dt>Elapsed</dt><dd id="detail-elapsed">—</dd></div>
+          </dl>
+          <pre id="job-log" tabindex="0" aria-label="Job output"></pre>
+        </section>
+      </section>
+      <section id="view-history" class="view" hidden>
+        <div class="page-title"><h1>History</h1><p>Review finished runs and their exit status.</p></div>
+        <div class="panel collection-panel">
+          <div class="panel-heading"><h2>Recent runs</h2><div class="toolbar"><label class="sr-only" for="history-filter">History status</label><select id="history-filter"><option value="">All statuses</option><option>Completed</option><option>Failed</option><option>Canceled</option></select><button type="button" class="button outline small" id="clear-history">Clear history</button></div></div>
+          <p id="history-placeholder" class="quiet-message">Finished runs will appear here.</p>
+          <ul id="history-jobs" class="job-list"></ul>
+        </div>
+      </section>
+      <section id="view-settings" class="view" hidden>
+        <div class="page-title"><h1>Settings</h1><p>Manage the download engine and defaults.</p></div>
+        <section class="panel settings-panel credits-panel" aria-labelledby="credits-title">
+          <div>
+            <h2 id="credits-title">Powered by yt-dlp</h2>
+            <p>yt-dlp is the open-source download engine behind Downstream. A huge thank-you to the maintainers and contributors who make these downloads possible.</p>
+          </div>
+          <button type="button" class="button outline small" id="open-yt-dlp">Visit yt-dlp</button>
+        </section>
+        <section class="panel settings-panel">
+          <div class="panel-heading"><h2>Engine</h2><button type="button" class="button outline small" id="refresh-engine">Refresh</button></div>
+          <dl class="summary-data engine-info">
+            <div><dt>yt-dlp version</dt><dd id="settings-version">Checking…</dd></div>
+            <div><dt>Executable</dt><dd id="settings-executable">—</dd></div>
+            <div><dt>FFmpeg</dt><dd id="settings-ffmpeg">—</dd></div>
+            <div><dt>JavaScript runtime</dt><dd id="settings-runtime">—</dd></div>
+          </dl>
+          <div class="fields">
+            <label>yt-dlp executable override<input id="executable-path" type="text" placeholder="Automatic detection" spellcheck="false"></label>
+            <label>Parallel jobs<select id="parallel-jobs"><option value="1">1 job</option><option value="2">2 jobs</option><option value="3">3 jobs</option><option value="4">4 jobs</option></select></label>
+            <label class="check"><input type="checkbox" id="enable-runtime" checked>Use the detected JavaScript runtime in guided mode</label>
+            <label class="check"><input type="checkbox" id="ignore-config">Ignore yt-dlp’s default configuration files in guided mode</label>
+          </div>
+          <div class="controls"><button type="button" id="save-settings" class="button primary">Save settings</button></div>
+          <p class="form-message" id="settings-message" role="status" hidden></p>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="options-dialog">
+    <div class="dialog-header"><div><h2>All yt-dlp options</h2><p id="catalogue-version">Options from the installed engine</p></div><button type="button" class="button quiet close-dialog" data-close="options-dialog" aria-label="Close options">×</button></div>
+    <div class="dialog-body">
+      <div class="segmented dialog-tabs" role="group" aria-label="Argument editing mode">
+        <button type="button" id="catalogue-tab" aria-pressed="true">Option catalogue</button>
+        <button type="button" id="raw-tab" aria-pressed="false">Raw arguments</button>
+      </div>
+      <div id="catalogue-pane">
+        <div class="search-row">
+          <label class="sr-only" for="option-search">Search yt-dlp options</label><input id="option-search" type="search" placeholder="Search options, e.g. cookies or SponsorBlock">
+          <label class="sr-only" for="option-category">Option category</label><select id="option-category"><option value="">All categories</option></select>
+        </div>
+        <div id="catalogue-results" class="catalogue-results"></div>
+        <p id="catalogue-count" class="inline-hint"></p>
+      </div>
+      <div id="raw-pane" hidden>
+        <label class="check"><input type="checkbox" id="raw-mode">Run exact arguments and bypass guided settings</label>
+        <label>Arguments, one token per line<textarea id="raw-args" rows="7" spellcheck="false" placeholder="--print&#10;%(title)s&#10;https://example.com/video"></textarea></label>
+        <p class="inline-hint">Use a JSON-quoted string to preserve whitespace or pass an empty argument. In guided mode these arguments go before the source URLs.</p>
+        <div class="fields">
+          <label>Working directory<input id="working-directory" type="text" placeholder="Absolute path (optional)" spellcheck="false"></label>
+          <label>Write stdout to a new file<input id="stdout-file" type="text" placeholder="Absolute path (optional)" spellcheck="false"></label>
+          <label>Standard input<textarea id="stdin-input" rows="3" placeholder="Optional input for --batch-file - or --config-locations -" spellcheck="false"></textarea></label>
+        </div>
+      </div>
+    </div>
+    <div class="dialog-footer"><span id="added-count"></span><button type="button" class="button primary" data-close="options-dialog">Done</button></div>
+  </dialog>
+
+  <dialog id="arguments-dialog" class="arguments-dialog">
+    <div class="dialog-header"><div><h2>Arguments</h2><p>One JSON string per argument, in execution order.</p></div><button type="button" class="button quiet close-dialog" data-close="arguments-dialog" aria-label="Close arguments">×</button></div>
+    <div class="dialog-body"><pre id="argument-preview" tabindex="0"></pre></div>
+    <div class="dialog-footer"><button type="button" class="button outline" id="edit-exact">Edit as exact arguments</button><button type="button" class="button primary" id="copy-arguments">Copy arguments</button></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
